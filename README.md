@@ -7,10 +7,10 @@ A comprehensive web application designed to streamline library operations. This 
 
 ## Features
 
-*   **Book Inventory Management:** Track book titles, authors, categories, ISBNs, and availability quantities.
-*   **Member Registration:** Register and manage library patrons with their contact information and addresses.
-*   **Circulation Tracking:** Issue books to members and track due dates. 
-*   **Data Integrity:** Implements strict SQL Foreign Key constraints between the `issue`, `members`, and `books` tables to prevent "zombie records" and maintain database consistency upon deletion.
+*   **Book Inventory Management:** Add, update, and delete book records. The system tracks detailed metadata for each entry, including Title, Author, Publisher, ISBN, and available Quantity.
+*   **Member Management:** Register new library patrons, update their contact information, and delete obsolete member records to keep the database clean and up to date.
+*   **Circulation Tracking:** Issue books to members and track due dates. The backend utilizes **SQL JOINs** to seamlessly fetch and display comprehensive details from both the `members` and `books` tables simultaneously.
+*   **Data Integrity:** Implements strict SQL Foreign Key constraints between the `issue`, `members`, and `books` tables to prevent "zombie records" and maintain database consistency when items or users are removed.
 
 ## Tech Stack
 
