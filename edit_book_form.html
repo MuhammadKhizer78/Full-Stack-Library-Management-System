@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1600&auto=format&fit=crop'); 
+            background-size: cover; 
+            background-position: center;
+            background-attachment: fixed;
+            color: #e2e8f0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px;
+        }
+        
+        .form-card { 
+            background: rgba(30, 41, 59, 0.7); 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            width: 100%; 
+            max-width: 600px; 
+        }
+        
+        .form-header { display: flex; align-items: center; margin-bottom: 30px; gap: 15px; }
+        .back-btn { display: flex; align-items: center; font-size: 28px; color: #94a3b8; text-decoration: none; transition: 0.2s; }
+        .back-btn:hover { color: #34d399; }
+        
+        .form-title-group { display: flex; align-items: center; gap: 10px; }
+        .form-title-group i { font-size: 26px; color: #34d399; }
+        h2 { font-size: clamp(20px, 4vw, 24px); color: #f8fafc; font-weight: 600; }
+
+        .input-group { margin-bottom: 20px; width: 100%; }
+        label { display: block; font-size: 14px; color: #cbd5e1; margin-bottom: 8px; font-weight: 500; }
+        
+        input, select { 
+            width: 100%; padding: 12px 15px; background: rgba(15, 23, 42, 0.5); 
+            border: 1px solid #475569; border-radius: 8px; outline: none; 
+            transition: 0.3s; font-size: 15px; color: #f8fafc; 
+        }
+        input:focus, select:focus { border-color: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.3); }
+        select option { background-color: #1e293b; color: #f8fafc; }
+
+        .row { display: flex; flex-wrap: wrap; gap: 15px; }
+        .row .input-group { flex: 1 1 200px; margin-bottom: 15px;}
+
+        .submit-btn { 
+            width: 100%; padding: 14px; background: #34d399; color: #064e3b; 
+            border: none; border-radius: 8px; font-size: 16px; font-weight: 600; 
+            cursor: pointer; transition: 0.3s; margin-top: 10px; display: flex; 
+            justify-content: center; align-items: center; gap: 10px;
+        }
+        .submit-btn i { font-size: 22px; }
+        .submit-btn:hover { background-color: #10b981; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <div class="form-header">
+        <a href="books_dashboard.html" class="back-btn"><i class='bx bx-left-arrow-alt'></i></a>
+        <div class="form-title-group">
+            <i class='bx bx-edit'></i>
+            <h2>Update Book Details</h2>
+        </div>
+    </div>
+
+    <form id="editForm" method="POST">
+        <div class="input-group">
+            <label>Book Title</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label>Author</label>
+                <input type="text" id="author" name="author" required>
+            </div>
+            <div class="input-group">
+                <label>Category</label>
+                <select id="category" name="category" required>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Literature">Literature</option>
+                    <option value="Fiction">Fiction</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label>ISBN Identifier</label>
+                <input type="text" id="isbn" name="isbn">
+            </div>
+            <div class="input-group">
+                <label>Publisher</label>
+                <input type="text" id="publisher" name="publisher">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label>Publication Year</label>
+                <input type="number" id="year" name="year" required>
+            </div>
+            <div class="input-group">
+                <label>Total Quantity</label>
+                <input type="number" id="quantity" name="quantity" required>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn"><i class='bx bx-save'></i> Save Changes</button>
+    </form>
+</div>
+
+<script>
+    // 1. Get the Book ID from the URL (e.g., ?id=5)
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookId = urlParams.get('id');
+
+    // 2. Tell the form exactly where to send the updated data
+    document.getElementById('editForm').action = `http://localhost:3000/update-book/${bookId}`;
+
+    // 3. Fetch the current book data to pre-fill the form
+    fetch('http://localhost:3000/api/books')
+        .then(response => response.json())
+        .then(books => {
+            // Find the specific book we clicked on
+            const book = books.find(b => b.book_id == bookId);
+            
+            if(book) {
+                // Pre-fill all the input boxes with the existing data
+                document.getElementById('title').value = book.title;
+                document.getElementById('author').value = book.author;
+                document.getElementById('category').value = book.category;
+                document.getElementById('isbn').value = book.isbn;
+                document.getElementById('publisher').value = book.publisher;
+                document.getElementById('year').value = book.year;
+                document.getElementById('quantity').value = book.quantity;
+            }
+        });
+</script>
+
+</body>
+</html>
