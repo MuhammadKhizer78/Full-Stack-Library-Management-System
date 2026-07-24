@@ -10,9 +10,9 @@ app.use(express.urlencoded({extended: true}));
 // Connect to your MyS1QL database
 const db = mysql.createConnection({
     host: '127.0.0.1',
-    user: 'root',
-    password: 'khizerilyas78',
-    database: 'sys'
+    user: 'Enter your user name here!',
+    password: 'Enter your password here!',
+    database: 'Enter your database name here!'
 });
 
 db.connect((err) => {
